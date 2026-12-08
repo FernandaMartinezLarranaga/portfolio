@@ -1,50 +1,74 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Fernanda Martínez Larrañaga — Diseñadora Gráfica</title>
-  <link rel="stylesheet" href="style.css">
-  <meta name="description" content="Portfolio de Fernanda Martínez Larrañaga, diseñadora gráfica y digital.">
+  <title>Fernanda Martinez Larrañaga — Graphic & Digital Designer</title>
+  <meta name="description" content="Portfolio of Fernanda Martínez Larrañaga, Graphic and Digital Designer specializing in brand identities, landing pages, editorial design, and motion graphics.">
+  <link rel="icon" href="assets/ico.png" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="grain"></div>
+  <div class="grain" aria-hidden="true"></div>
 
-  <!-- ================= HERO (Solo texto y presentación) ================= -->
+  <!-- ================= HERO ================= -->
   <header class="hero">
     <div class="wrap">
       <div class="eyebrow"><span class="dot"></span> Portfolio — 2026</div>
-      <h1 class="accent">Fernanda<br>Martínez Larrañaga</h1>
-      <p class="role">Diseñadora gráfica especializada en el desarrollo de identidades visuales, publicaciones editoriales y contenidos digitales estáticos o animados para diversos formatos y soportes tanto fisicos como digitales.</p>
+      <h1 class="accent">Fernanda<br>Martinez Larrañaga</h1>
+      <p class="role">Graphic &amp; digital designer specializing in visual identities, editorial publications, and static or animated digital assets across print and web platforms.</p>
 
       <div class="marquee" aria-hidden="true">
         <div class="marquee-track">
-          <span>Branding</span><span>Diseño editorial</span><span>Motion graphic</span><span>Social media</span><span>Key visuals</span><span>Landing pages</span>
-          <span>Branding</span><span>Diseño editorial</span><span>Motion graphic</span><span>Social media</span><span>Key visuals</span><span>Landing pages</span>
+          <span>Branding</span><span>Editorial Design</span><span>Motion Graphics</span><span>Social Media</span><span>Key Visuals</span><span>Landing Pages</span>
+          <span>Branding</span><span>Editorial Design</span><span>Motion Graphics</span><span>Social Media</span><span>Key Visuals</span><span>Landing Pages</span>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- ================= NUEVA SECCIÓN: COLLAGE DE IMÁGENES ================= -->
-  <section class="wrap">
-    <div class="work-collage">
-      <div class="collage-item">
-        <img src="https://freesvg.org/img/Placeholder.png" alt="Proyecto Fernanda Martínez Larrañaga">
+  <!-- ================= PORTFOLIO CAROUSEL + FILTERS ================= -->
+  <section class="portfolio-section" aria-label="Selected Works">
+    <div class="wrap">
+      <div class="portfolio-header">
+        <div>
+          <span class="num mono">00</span>
+          <h2>Selected Work</h2>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="filter-pills" id="filterPills" role="tablist" aria-label="Filter portfolio by category">
+          <button class="pill active" data-filter="all" role="tab" aria-selected="true">All <span class="pill-count">0</span></button>
+          <button class="pill" data-filter="social" role="tab" aria-selected="false">Social Media <span class="pill-count">0</span></button>
+          <button class="pill" data-filter="landing" role="tab" aria-selected="false">Web &amp; Landing <span class="pill-count">0</span></button>
+          <button class="pill" data-filter="email" role="tab" aria-selected="false">Email Design <span class="pill-count">0</span></button>
+          <button class="pill" data-filter="print" role="tab" aria-selected="false">Print &amp; Editorial <span class="pill-count">0</span></button>
+          <button class="pill" data-filter="video" role="tab" aria-selected="false">Motion &amp; Video <span class="pill-count">0</span></button>
+        </div>
       </div>
-      <div class="collage-item">
-        <img src="https://freesvg.org/img/Placeholder.png" alt="Proyecto Fernanda Martínez Larrañaga">
+
+      <!-- Status Counter -->
+      <div class="carousel-toolbar">
+        <span class="carousel-status mono" id="carouselStatus">Showing 0 pieces</span>
       </div>
-      <div class="collage-item">
-        <img src="https://freesvg.org/img/Placeholder.png" alt="Proyecto Fernanda Martínez Larrañaga">
-      </div>
-      <div class="collage-item">
-        <img src="https://freesvg.org/img/Placeholder.png" alt="Proyecto Fernanda Martínez Larrañaga">
+
+      <!-- Carousel Stage with Side Arrows -->
+      <div class="carousel-stage">
+        <button class="nav-arrow prev" id="prevSlide" aria-label="Previous project">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+
+        <div class="carousel-viewport" id="carouselViewport">
+          <div class="carousel-track" id="carouselTrack"></div>
+        </div>
+
+        <button class="nav-arrow next" id="nextSlide" aria-label="Next project">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
       </div>
     </div>
   </section>
@@ -53,105 +77,101 @@
   <main class="wrap">
     <div class="section-head">
       <span class="num mono">01</span>
-      <h2>Experiencia y formación</h2>
+      <h2>Experience &amp; Education</h2>
     </div>
 
     <div class="timeline">
       <div class="timeline-line"></div>
 
-      <!-- Entercomm (actual) -->
+      <!-- Entercomm -->
       <div class="entry" style="--node-color:var(--volt)">
         <div class="entry-node"></div>
-        <span class="entry-dates mono">SEP 2023 — ACTUALIDAD <span class="badge-current">· en curso</span></span>
+        <span class="entry-dates mono">SEP 2023 — PRESENT <span class="badge-current">· current</span></span>
         <div class="entry-card">
-          <h3>Entercomm — Agencia de marketing</h3>
-          <p class="entry-role"><b>Diseñadora gráfica y digital</b></p>
+          <h3>Entercomm — Marketing Agency</h3>
+          <p class="entry-role"><b>Graphic &amp; Digital Designer</b></p>
           <div class="tags">
             <span class="tag digital">Digital</span>
             <span class="tag print">Branding</span>
             <span class="tag print">Editorial</span>
             <span class="tag digital">Motion</span>
+            <span class="tag digital">Social Media</span>
           </div>
 
           <button class="tasks-toggle" aria-expanded="false" data-target="ent-tasks">
-            <span>Responsabilidades</span>
+            <span>Key Responsibilities</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
           </button>
           <div class="tasks-panel" id="ent-tasks">
             <div class="tasks-panel-inner">
               <ul class="entry-list">
-                <li>Diseño de calendario de redes sociales.</li>
-                <li>Email design y landing pages en HTML.</li>
-                <li>Piezas de comunicación interna para clientes (invitaciones).</li>
-                <li>Gráficas de eventos y gráficas para stands de ferias.</li>
-                <li>Diseño editorial de portfolios y catálogos.</li>
-                <li>Branding y desarrollo de key visuals para campañas y clientes.</li>
-                <li>Publicidades estáticas y animadas.</li>
-                <li>Edición de video y motion graphic.</li>
+                <li>Social media content calendar design.</li>
+                <li>HTML email templates and custom landing pages.</li>
+                <li>Internal client communication assets and event invitations.</li>
+                <li>Event branding and trade show booth graphics.</li>
+                <li>Editorial layout for portfolios and product catalogs.</li>
+                <li>Brand identity and key visual development for multi-channel campaigns.</li>
+                <li>Static and animated digital ad creatives.</li>
+                <li>Video editing and motion graphics.</li>
               </ul>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Mediamax (primer trabajo) -->
+      <!-- Mediamax -->
       <div class="entry" style="--node-color:var(--ember)">
         <div class="entry-node"></div>
         <span class="entry-dates mono">JUN 2022 — SEP 2023</span>
         <div class="entry-card">
-          <h3>Multimedio Mediamax</h3>
-          <p class="entry-role"><b>Diseñadora gráfica</b></p>
+          <h3>Mediamax — Multimedia</h3>
+          <p class="entry-role"><b>Graphic Designer</b></p>
           <div class="tags">
-            <span class="tag print">Social media</span>
+            <span class="tag digital">Social Media</span>
             <span class="tag print">Editorial</span>
             <span class="tag digital">Web</span>
           </div>
 
           <button class="tasks-toggle" aria-expanded="false" data-target="med-tasks">
-            <span>Responsabilidades</span>
+            <span>Key Responsibilities</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
           </button>
           <div class="tasks-panel" id="med-tasks">
             <div class="tasks-panel-inner">
               <ul class="entry-list">
-                <li>Desarrollo del key visual de la empresa para redes sociales.</li>
-                <li>Diseño de placas y carruseles para redes sociales.</li>
-                <li>Portadas de videos.</li>
-                <li>Maquetación del sitio web de noticias.</li>
+                <li>Developed the company's visual identity system for social media.</li>
+                <li>Designed social media graphics and multi-slide carousels.</li>
+                <li>Created custom video thumbnails and cover graphics.</li>
+                <li>Designed and structured layouts for the digital news portal.</li>
               </ul>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Formación -->
+      <!-- Education -->
       <div class="entry edu" style="--node-color:var(--paper)">
         <div class="entry-node"></div>
-        <span class="entry-dates mono">GRADUACIÓN 2024</span>
+        <span class="entry-dates mono">GRADUATED 2024</span>
         <div class="entry-card">
-          <h3>Escuela de Artes Visuales Martín Malharro</h3>
-          <p class="entry-role"><b>Tecnicatura en Diseño Gráfico</b> — Mar del Plata</p>
+          <h3>Martín Malharro School of Visual Arts</h3>
+          <p class="entry-role"><b>Degree in Graphic Design</b> — Mar del Plata, Argentina</p>
           <div class="tags">
-            <span class="tag print">Formación académica</span>
+            <span class="tag print">Academic Degree</span>
           </div>
         </div>
       </div>
-
     </div>
   </main>
 
-  <!-- ================= SOBRE MÍ ================= -->
+  <!-- ================= ABOUT ================= -->
   <section class="wrap">
     <div class="section-head">
       <span class="num mono">02</span>
-      <h2>Sobre mí</h2>
+      <h2>About Me</h2>
     </div>
     <div class="about-content">
-      <div class="photo-placeholder">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-        <span>Foto próximamente</span>
-      </div>
-      <p class="about-bio">Tengo 30 años y soy diseñadora gráfica, graduada en la Escuela de Artes Visuales Martín Malharro (Mar del Plata, Argentina). Hoy trabajo de forma remota para una agencia de marketing y comunicación, colaborando con equipos y clientes en proyectos que combinan branding, diseño editorial y motion graphic. Me interesa el diseño que resuelve problemas reales: claro, funcional y con atención al detalle en cada pieza.</p>
+      <p class="about-bio">I'm a 30-year-old graphic designer graduated from the Martín Malharro School of Visual Arts (Mar del Plata, Argentina). Currently based in Ireland and working remotely for a marketing and communications agency, I collaborate with cross-functional teams and B2B clients on projects blending branding, web design, editorial layouts, and motion graphics. I focus on design that solves real problems: clear, functional, and crafted with sharp attention to detail.</p>
     </div>
   </section>
 
@@ -159,28 +179,651 @@
   <section class="wrap">
     <div class="section-head">
       <span class="num mono">03</span>
-      <h2>Contacto</h2>
+      <h2>Contact</h2>
     </div>
-    <p class="contact-sub">Disponible para nuevos proyectos y colaboraciones.</p>
+    <p class="contact-sub">Available for new projects and collaborations.</p>
     <div class="contact-row">
-      <button class="contact-btn" id="copyEmail">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><path d="M2 6h20v12H2z"/></svg>
+      <button class="contact-btn" id="copyEmail" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 6l-10 7L2 6"/><path d="M2 6h20v12H2z"/></svg>
         martinez.fernanda.dg@gmail.com
       </button>
-      <a class="contact-btn" href="tel:+542235507970">
+      <a class="contact-btn" href="tel:+3530858592066">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.9 2.1z"/></svg>
-        +54 223 550-7970
+        +353 0858592066
       </a>
     </div>
-    <div class="copy-note" id="copyNote"></div>
+    <div class="copy-note" id="copyNote" aria-live="polite"></div>
   </section>
 
-  <footer class="wrap" style="padding-bottom: 3rem; padding-top: 3rem;">
-    Fernanda Martínez Larrañaga — Diseñadora Gráfica · Mar del Plata, Argentina
+  <footer class="wrap site-footer">
+    Fernanda Martínez Larrañaga — Graphic &amp; Digital Designer
   </footer>
 
+  <!-- ================= LIGHTBOX MODAL WITH ZOOM ================= -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="lightbox-topbar">
+      <div class="zoom-controls" role="group" aria-label="Zoom controls">
+        <button type="button" class="zoom-btn" id="zoomOut" aria-label="Zoom out">&minus;</button>
+        <button type="button" class="zoom-label mono" id="zoomReset" title="Reset zoom">100%</button>
+        <button type="button" class="zoom-btn" id="zoomIn" aria-label="Zoom in">+</button>
+      </div>
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+    </div>
+
+    <button class="lightbox-arrow prev" id="lbPrev" aria-label="Previous slide in project">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+
+    <div class="lightbox-body" id="lightboxBody">
+      <div class="lightbox-canvas" id="lightboxCanvas"></div>
+    </div>
+
+    <button class="lightbox-arrow next" id="lbNext" aria-label="Next slide in project">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
   <script>
-    // Timeline line: stop exactly at the last node
+    /* ==========================================================================
+       1. PORTFOLIO DATA
+       Categorías válidas: 'social' | 'landing' | 'email' | 'print' | 'video'
+       En videos (`type: 'video'`) puedes agregar opcionalmente `poster: './assets/...'`
+       para mostrar una portada/miniatura fija antes o durante la carga.
+       ========================================================================== */
+    const CATEGORY_LABELS = {
+      social: 'Social Media',
+      landing: 'Web & Landing',
+      email: 'Email Design',
+      print: 'Print & Editorial',
+      video: 'Motion & Video'
+    };
+
+    const PORTFOLIO_ITEMS = [
+      {
+        title: 'Banner for AMD Ryzen/Radeon | Hot Sale Campaing',
+        category: 'print',
+        type: 'image',
+        src: './assets/01/AMD_RYZEN_RADEON_KV_HOT_SALE_v1.png'
+      },
+      {
+        title: 'AMD Ryzen PRO 9000 Campaign',
+        category: 'social',
+        type: 'image',
+        slides: [
+          './assets/03/Carrusel_1_Ryzen_PRO_9000_ slide_1.png',
+          './assets/03/Carrusel_1_Ryzen_PRO_9000_ slide_2.png',
+          './assets/03/Carrusel_1_Ryzen_PRO_9000_ slide_3.png',
+          './assets/03/Carrusel_1_Ryzen_PRO_9000_ slide_4.png'
+        ]
+      },
+      {
+        title: 'Football World Cup Match Invitation HTML Email',
+        category: 'email',
+        type: 'image',
+        src: './assets/04/AMD_18_Junio_v4.png'
+      },
+      {
+        title: 'Credit Report Linkedin Post',
+        category: 'social',
+        type: 'image',
+        slides: [
+          './assets/05/credit_report_carrusel_01.png',
+          './assets/05/credit_report_carrusel_02.png',
+          './assets/05/credit_report_carrusel_03.png',
+          './assets/05/credit_report_carrusel_04.png',
+          './assets/05/credit_report_carrusel_05.png'
+        ]
+      },
+      {
+        title: 'Carrousel Mastellone Renovable Energy in Linkedin',
+        category: 'social',
+        type: 'image',
+        slides: [
+          './assets/06/Mastellone_energia_renovable_v1_01.png',
+          './assets/06/Mastellone_energia_renovable_v1_02.png',
+          './assets/06/Mastellone_energia_renovable_v1_03.png',
+          './assets/06/Mastellone_energia_renovable_v1_04.png',
+          './assets/06/Mastellone_energia_renovable_v1_05.png',
+          './assets/06/Mastellone_energia_renovable_v1_06.png',
+          './assets/06/Mastellone_energia_renovable_v1_07.png'
+        ]
+      },
+      {
+        title: 'Nexsys x Red Hat Social Media Campaign',
+        category: 'social',
+        type: 'image',
+        slides: [
+          './assets/07/Campana_Nexsys_Redhat_01.png',
+          './assets/07/Campana_Nexsys_Redhat_02.png',
+          './assets/07/Campana_Nexsys_Redhat_03.png'
+        ]
+      },
+      {
+        title: 'Zebra Invitation HTML Email',
+        category: 'email',
+        type: 'image',
+        src: './assets/08/Zebra_01.png'
+      },
+      {
+        title: 'Microglobal Jabra Brand New Product HTML Email',
+        category: 'email',
+        type: 'image',
+        src: './assets/13/Microglobal_Mailing_Jabra_Evolve3_75_Nuevo_ingreso_v1.png'
+      },
+      {
+        title: 'AMD Invitation Showroom Launch HTML Email',
+        category: 'email',
+        type: 'image',
+        src: './assets/15/Invite_Grupo_Deltron.png'
+      },
+      {
+        title: 'Tent Banner for AMD Epyc Event',
+        category: 'print',
+        type: 'image',
+        slides: [
+          './assets/18/HABLADOR_AMD_EPYC_1.png',
+          './assets/18/HABLADOR_AMD_EPYC_2.png',
+          './assets/18/HABLADOR_AMD_EPYC_3.png',
+          './assets/18/HABLADOR_AMD_EPYC_4.png',
+          './assets/18/HABLADOR_AMD_EPYC_5.jpeg'
+        ]
+      },
+      {
+        title: 'Tri-fold drink menu for AMD Event',
+        category: 'print',
+        type: 'image',
+        slides: [
+          './assets/09/Triptico_carta_de_bebidas_1.png',
+          './assets/09/Triptico_carta_de_bebidas_2.png',
+          './assets/09/Triptico_carta_de_bebidas_3.png'
+        ]
+      },
+      {
+        title: 'Branded Box for Football World Cup AMD',
+        category: 'print',
+        type: 'image',
+        slides: [
+          './assets/10/mockup_caja.png',
+          './assets/10/AMD_Mundial_5x5_caja_diseño2.png',
+          './assets/10/AMD_Mundial_5x5_caja_diseño1.png',
+          './assets/10/AMD_Mundial_5x5_caja_troquel.png'
+        ]
+      },
+      {
+        title: 'AMD x Nexsys Roll Up Banner',
+        category: 'print',
+        type: 'image',
+        slides: [
+          './assets/11/Roll_Up_AMD_en_Nexsys.png',
+          './assets/11/mockup.jpeg'
+        ]
+      },
+      {
+        title: 'RICOH Advertising in Forbes Magazine',
+        category: 'print',
+        type: 'image',
+        src: './assets/14/Anuncio_forbes_RICOH.jpg'
+      },
+      {
+        title: 'AMD Monitor Topper AMD x HP x Claro',
+        category: 'print',
+        type: 'image',
+        slides: [
+          './assets/19/top_monitor_laptop_HP_255_G10_16gb.png',
+          './assets/19/mockup_2.jpeg'
+        ]
+      },
+      {
+        title: 'Web Site AMD CEC Dublin 2026',
+        category: 'landing',
+        type: 'image',
+        slides: [
+          './assets/02/1-Home.png',
+          './assets/02/2-Routes.png',
+          './assets/02/3-Agenda.png',
+          './assets/02/4-Speakers.png',
+          './assets/02/5-Registration.png'
+        ]
+      },
+      {
+        title: 'Nexsys x HP Football World Cup Campaign',
+        category: 'video',
+        type: 'video',
+        poster: './assets/20/poster.jpg',
+        src: './assets/20/Video_Nexsys_Story_HP_v3.mp4'
+      },
+      {
+        title: 'Credit Report "Human Analysis" Linkedin Video',
+        category: 'video',
+        type: 'video',
+        poster: './assets/21/poster.jpg',
+        src: './assets/21/Video_credit_report_analisis_humano_1.mp4'
+      }
+    ];
+
+    /* ==========================================================================
+       2. RENDERIZADO DE CARRUSEL PRINCIPAL + MINIATURAS DEBAJO
+       ========================================================================== */
+    const track = document.getElementById('carouselTrack');
+    const viewport = document.getElementById('carouselViewport');
+    const statusEl = document.getElementById('carouselStatus');
+    const filterButtons = document.querySelectorAll('#filterPills .pill');
+    const prevBtn = document.getElementById('prevSlide');
+    const nextBtn = document.getElementById('nextSlide');
+    let currentFiltered = [];
+
+    function getItemSlides(item) {
+      return Array.isArray(item.slides) && item.slides.length > 0
+        ? item.slides
+        : [item.src];
+    }
+
+    function updateCounts() {
+      filterButtons.forEach(btn => {
+        const filter = btn.dataset.filter;
+        const count = filter === 'all'
+          ? PORTFOLIO_ITEMS.length
+          : PORTFOLIO_ITEMS.filter(item => item.category.toLowerCase() === filter).length;
+        const badge = btn.querySelector('.pill-count');
+        if (badge) badge.textContent = count;
+      });
+    }
+
+    function updateStatusAndArrows() {
+      const total = currentFiltered.length;
+      if (!total) {
+        statusEl.textContent = 'Showing 0 pieces';
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        return;
+      }
+
+      const slideWidth = viewport.clientWidth;
+      const currentIndex = slideWidth > 0 ? Math.round(viewport.scrollLeft / slideWidth) : 0;
+      const clampedIndex = Math.min(Math.max(currentIndex, 0), total - 1);
+
+      statusEl.textContent = `${clampedIndex + 1} / ${total} — ${total === 1 ? '1 piece' : `${total} pieces`}`;
+      prevBtn.disabled = clampedIndex <= 0;
+      nextBtn.disabled = clampedIndex >= total - 1;
+    }
+
+    function buildVideoHtml(src, poster, className = 'main-media', controls = false) {
+      const posterAttr = poster ? ` poster="${poster}"` : '';
+      const controlsAttr = controls ? ' controls' : '';
+      return `<video class="${className}" src="${src}"${posterAttr} muted loop playsinline preload="metadata"${controlsAttr}></video>`;
+    }
+
+    function syncVisibleVideos() {
+      const slideWidth = viewport.clientWidth;
+      if (!slideWidth) return;
+
+      const activeIndex = Math.round(viewport.scrollLeft / slideWidth);
+      const cards = track.querySelectorAll('.slide-card');
+
+      cards.forEach((card, idx) => {
+        const vid = card.querySelector('video');
+        if (!vid) return;
+
+        vid.muted = true;
+        if (idx === activeIndex) {
+          if (vid.paused) {
+            vid.currentTime = 0;
+            vid.play().catch(() => {});
+          }
+        } else {
+          vid.pause();
+          vid.currentTime = 0;
+        }
+      });
+    }
+
+    function renderCarousel(filter = 'all') {
+      currentFiltered = filter === 'all'
+        ? PORTFOLIO_ITEMS
+        : PORTFOLIO_ITEMS.filter(item => item.category.toLowerCase() === filter);
+
+      viewport.scrollTo({ left: 0, behavior: 'auto' });
+
+      if (!currentFiltered.length) {
+        track.innerHTML = `<div class="empty-state">No pieces added in this category yet.</div>`;
+        updateStatusAndArrows();
+        syncVisibleVideos();
+        return;
+      }
+
+      track.innerHTML = currentFiltered.map((item, idx) => {
+        const slides = getItemSlides(item);
+        const isMulti = slides.length > 1;
+        const coverSrc = slides[0];
+        const catKey = item.category.toLowerCase();
+
+        const mediaTag = item.type === 'video'
+          ? `${buildVideoHtml(coverSrc, item.poster, 'main-media', false)}<span class="video-badge">▶ VIDEO</span>`
+          : `<img class="main-media" src="${coverSrc}" alt="${item.title}" loading="lazy" decoding="async">`;
+
+        const multiBadge = isMulti
+          ? `<span class="carousel-badge mono" data-counter>1 / ${slides.length}</span>`
+          : '';
+
+        const thumbsBelow = isMulti
+          ? `
+            <div class="sub-thumbs-strip" role="group" aria-label="Carousel slides">
+              ${slides.map((src, sIdx) => `
+                <button type="button" class="sub-thumb ${sIdx === 0 ? 'active' : ''}" data-slide-idx="${sIdx}" aria-label="Slide ${sIdx + 1} of ${slides.length}">
+                  <img src="${src}" alt="" loading="lazy">
+                </button>
+              `).join('')}
+            </div>
+          `
+          : '';
+
+        return `
+          <article class="slide-card" data-index="${idx}" data-active-slide="0" tabindex="0" role="button" aria-label="View ${item.title}">
+            <div class="slide-media">
+              ${mediaTag}
+              ${multiBadge}
+            </div>
+            ${thumbsBelow}
+            <div class="slide-meta">
+              <span class="slide-cat mono">${CATEGORY_LABELS[catKey] || item.category}${isMulti ? ` · ${slides.length}-slide carousel` : ''}</span>
+              <h3 class="slide-title">${item.title}</h3>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      track.querySelectorAll('.slide-card').forEach((card, i) => {
+        const item = currentFiltered[i];
+        const slides = getItemSlides(item);
+        const mainMedia = card.querySelector('.main-media');
+        const counterBadge = card.querySelector('[data-counter]');
+        const thumbBtns = card.querySelectorAll('.sub-thumb');
+
+        thumbBtns.forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            const slideIdx = Number(btn.dataset.slideIdx);
+            card.dataset.activeSlide = String(slideIdx);
+
+            if (mainMedia && slides[slideIdx]) {
+              mainMedia.src = slides[slideIdx];
+              if (mainMedia.tagName === 'VIDEO') {
+                mainMedia.muted = true;
+                mainMedia.play().catch(() => {});
+              }
+            }
+            if (counterBadge) {
+              counterBadge.textContent = `${slideIdx + 1} / ${slides.length}`;
+            }
+
+            thumbBtns.forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+          });
+        });
+
+        const thumbsStrip = card.querySelector('.sub-thumbs-strip');
+        if (thumbsStrip) {
+          thumbsStrip.addEventListener('click', e => e.stopPropagation());
+        }
+
+        const openHandler = () => {
+          const activeSlideIdx = Number(card.dataset.activeSlide || 0);
+          openLightbox(item, activeSlideIdx);
+        };
+
+        card.addEventListener('click', openHandler);
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openHandler();
+          }
+        });
+      });
+
+      updateStatusAndArrows();
+      syncVisibleVideos();
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        renderCarousel(btn.dataset.filter);
+      });
+    });
+
+    function scrollCarousel(direction) {
+      const step = viewport.clientWidth;
+      viewport.scrollBy({ left: direction * step, behavior: 'smooth' });
+    }
+
+    prevBtn.addEventListener('click', () => scrollCarousel(-1));
+    nextBtn.addEventListener('click', () => scrollCarousel(1));
+    viewport.addEventListener('scroll', () => {
+      updateStatusAndArrows();
+      syncVisibleVideos();
+    }, { passive: true });
+    window.addEventListener('resize', () => {
+      updateStatusAndArrows();
+      syncVisibleVideos();
+    });
+
+    /* ==========================================================================
+       3. LIGHTBOX CON ZOOM (BOTONES, RUEDA, DOBLE CLIC Y ARRASTRE)
+       ========================================================================== */
+    const lightbox = document.getElementById('lightbox');
+    const lightboxBody = document.getElementById('lightboxBody');
+    const lightboxCanvas = document.getElementById('lightboxCanvas');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const lbPrev = document.getElementById('lbPrev');
+    const lbNext = document.getElementById('lbNext');
+    const zoomInBtn = document.getElementById('zoomIn');
+    const zoomOutBtn = document.getElementById('zoomOut');
+    const zoomResetBtn = document.getElementById('zoomReset');
+
+    let lbItem = null;
+    let lbSlideIndex = 0;
+
+    let zoomScale = 1;
+    let panX = 0;
+    let panY = 0;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+
+    const MIN_ZOOM = 1;
+    const MAX_ZOOM = 4;
+    const ZOOM_STEP = 0.5;
+
+    function applyTransform() {
+      if (zoomScale <= 1) {
+        zoomScale = 1;
+        panX = 0;
+        panY = 0;
+        lightboxCanvas.classList.remove('is-zoomed');
+      } else {
+        lightboxCanvas.classList.add('is-zoomed');
+      }
+      lightboxCanvas.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${zoomScale})`;
+      zoomResetBtn.textContent = `${Math.round(zoomScale * 100)}%`;
+      zoomOutBtn.disabled = zoomScale <= MIN_ZOOM;
+      zoomInBtn.disabled = zoomScale >= MAX_ZOOM;
+    }
+
+    function setZoom(nextScale, clientX = null, clientY = null) {
+      const clamped = Math.min(Math.max(Number(nextScale.toFixed(2)), MIN_ZOOM), MAX_ZOOM);
+      if (clamped === zoomScale) return;
+
+      if (clamped === 1) {
+        zoomScale = 1;
+        panX = 0;
+        panY = 0;
+        applyTransform();
+        return;
+      }
+
+      if (clientX !== null && clientY !== null) {
+        const rect = lightboxCanvas.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const ratio = clamped / zoomScale;
+        panX = (panX + (clientX - cx)) * ratio - (clientX - cx);
+        panY = (panY + (clientY - cy)) * ratio - (clientY - cy);
+      }
+
+      zoomScale = clamped;
+      applyTransform();
+    }
+
+    function renderLightboxContent() {
+      if (!lbItem) return;
+      zoomScale = 1;
+      panX = 0;
+      panY = 0;
+      applyTransform();
+
+      const slides = getItemSlides(lbItem);
+      const currentSrc = slides[lbSlideIndex] || slides[0];
+      const isMulti = slides.length > 1;
+      const catKey = lbItem.category.toLowerCase();
+
+      if (lbItem.type === 'video') {
+        const posterAttr = lbItem.poster ? ` poster="${lbItem.poster}"` : '';
+        lightboxCanvas.innerHTML = `<video src="${currentSrc}"${posterAttr} controls autoplay muted loop playsinline></video>`;
+      } else {
+        lightboxCanvas.innerHTML = `<img src="${currentSrc}" alt="${lbItem.title}" draggable="false">`;
+      }
+
+      const slideCounterText = isMulti ? ` (${lbSlideIndex + 1}/${slides.length})` : '';
+      lightboxCaption.innerHTML = `<span class="mono">${CATEGORY_LABELS[catKey] || lbItem.category}</span> — ${lbItem.title}${slideCounterText}`;
+
+      lbPrev.style.display = isMulti ? 'inline-flex' : 'none';
+      lbNext.style.display = isMulti ? 'inline-flex' : 'none';
+      lbPrev.disabled = lbSlideIndex <= 0;
+      lbNext.disabled = lbSlideIndex >= slides.length - 1;
+    }
+
+    function openLightbox(item, startSlide = 0) {
+      lbItem = item;
+      lbSlideIndex = startSlide;
+      renderLightboxContent();
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxCanvas.innerHTML = '';
+      lbItem = null;
+      zoomScale = 1;
+      panX = 0;
+      panY = 0;
+      document.body.style.overflow = '';
+    }
+
+    zoomInBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      setZoom(zoomScale + ZOOM_STEP);
+    });
+
+    zoomOutBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      setZoom(zoomScale - ZOOM_STEP);
+    });
+
+    zoomResetBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      setZoom(1);
+    });
+
+    lightboxBody.addEventListener('wheel', e => {
+      if (!lightbox.classList.contains('open')) return;
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.35 : -0.35;
+      setZoom(zoomScale + delta, e.clientX, e.clientY);
+    }, { passive: false });
+
+    lightboxCanvas.addEventListener('dblclick', e => {
+      e.stopPropagation();
+      if (zoomScale > 1) {
+        setZoom(1);
+      } else {
+        setZoom(2, e.clientX, e.clientY);
+      }
+    });
+
+    lightboxCanvas.addEventListener('pointerdown', e => {
+      if (zoomScale <= 1 || e.target.tagName === 'VIDEO') return;
+      isDragging = true;
+      dragStartX = e.clientX - panX;
+      dragStartY = e.clientY - panY;
+      lightboxCanvas.setPointerCapture(e.pointerId);
+    });
+
+    lightboxCanvas.addEventListener('pointermove', e => {
+      if (!isDragging) return;
+      panX = e.clientX - dragStartX;
+      panY = e.clientY - dragStartY;
+      applyTransform();
+    });
+
+    lightboxCanvas.addEventListener('pointerup', () => {
+      isDragging = false;
+    });
+
+    lbPrev.addEventListener('click', e => {
+      e.stopPropagation();
+      if (lbSlideIndex > 0) {
+        lbSlideIndex--;
+        renderLightboxContent();
+      }
+    });
+
+    lbNext.addEventListener('click', e => {
+      e.stopPropagation();
+      const slides = lbItem ? getItemSlides(lbItem) : [];
+      if (lbSlideIndex < slides.length - 1) {
+        lbSlideIndex++;
+        renderLightboxContent();
+      }
+    });
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxBody.addEventListener('click', e => {
+      if (e.target === lightboxBody && zoomScale === 1) closeLightbox();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === '+' || e.key === '=') setZoom(zoomScale + ZOOM_STEP);
+      if (e.key === '-') setZoom(zoomScale - ZOOM_STEP);
+      if (e.key === '0') setZoom(1);
+      if (e.key === 'ArrowLeft' && lbSlideIndex > 0) {
+        lbSlideIndex--;
+        renderLightboxContent();
+      }
+      if (e.key === 'ArrowRight' && lbItem && lbSlideIndex < getItemSlides(lbItem).length - 1) {
+        lbSlideIndex++;
+        renderLightboxContent();
+      }
+    });
+
+    updateCounts();
+    renderCarousel('all');
+
+    /* ==========================================================================
+       4. TIMELINE, ACCORDION & COPY EMAIL
+       ========================================================================== */
     function updateTimelineLine() {
       const timeline = document.querySelector('.timeline');
       const line = document.querySelector('.timeline-line');
@@ -194,7 +837,6 @@
     window.addEventListener('resize', updateTimelineLine);
     updateTimelineLine();
 
-    // Reveal timeline entries on scroll
     const entries = document.querySelectorAll('.entry');
     const io = new IntersectionObserver((items) => {
       items.forEach(item => {
@@ -206,7 +848,6 @@
     }, { threshold: 0.15 });
     entries.forEach(el => io.observe(el));
 
-    // Toggle "Responsabilidades"
     document.querySelectorAll('.tasks-toggle').forEach(btn => {
       btn.addEventListener('click', () => {
         const panel = document.getElementById(btn.getAttribute('data-target'));
@@ -217,14 +858,13 @@
       });
     });
 
-    // Copy email to clipboard
     const copyBtn = document.getElementById('copyEmail');
     const copyNote = document.getElementById('copyNote');
     copyBtn.addEventListener('click', async () => {
       const email = 'martinez.fernanda.dg@gmail.com';
       try {
         await navigator.clipboard.writeText(email);
-        copyNote.textContent = 'Email copiado ✓';
+        copyNote.textContent = 'Email copied ✓';
       } catch (e) {
         copyNote.textContent = email;
       }
