@@ -1,5 +1,5 @@
 /* ==========================================================================
-   1. VARIABLES Y CONFIGURACIÓN RAÍZ
+   1. VARIABLES & ROOT CONFIGURATION
    ========================================================================== */
 :root {
   --ink: #0b0b0e;
@@ -17,7 +17,6 @@
   box-sizing: border-box;
 }
 
-/* Regla crucial para evitar el desborde y asegurar adaptabilidad nativa */
 img, svg, video {
   max-width: 100%;
   height: auto;
@@ -38,7 +37,7 @@ body {
 }
 
 /* ==========================================================================
-   2. TIPOGRAFÍAS Y ESTILOS GLOBALES
+   2. TYPOGRAPHY & GLOBAL STYLES
    ========================================================================== */
 h1, h2, h3 {
   font-family: 'Bricolage Grotesque', sans-serif;
@@ -59,7 +58,6 @@ a {
   outline-offset: 3px;
 }
 
-/* ---------- Textura de fondo (Grain) ---------- */
 .grain {
   position: fixed;
   inset: 0;
@@ -70,9 +68,8 @@ a {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* ---------- Contenedor principal ---------- */
 .wrap {
-  max-width: 840px;
+  max-width: 960px;
   margin: 0 auto;
   padding: 0 24px;
   position: relative;
@@ -80,17 +77,14 @@ a {
 }
 
 /* ==========================================================================
-   3. SECCIONES Y COMPONENTES
+   3. HERO & MARQUEE
    ========================================================================== */
-
-/* ---------- Hero & Presentación ---------- */
 .hero {
-  min-height: auto; 
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding-top: 64px;
-  padding-bottom: 24px; /* Reducido al no tener el collage integrado */
+  padding-bottom: 16px;
   position: relative;
 }
 
@@ -114,7 +108,7 @@ a {
 }
 
 .hero h1 {
-  font-size: clamp(2.6rem, 9vw, 5.2rem);
+  font-size: clamp(2.5rem, 8vw, 5.2rem);
   line-height: 0.98;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -129,14 +123,14 @@ a {
 
 .hero .role {
   margin-top: 18px;
-  font-size: clamp(1.05rem, 3.4vw, 1.2rem);
+  font-size: clamp(1rem, 3.2vw, 1.18rem);
+  line-height: 1.55;
   color: var(--muted);
-  max-width: 34ch;
+  max-width: 48ch;
 }
 
-/* ---------- Marquee (Efecto de texto infinito) ---------- */
 .marquee {
-  margin-top: 56px;
+  margin-top: 48px;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   padding: 14px 0;
@@ -169,52 +163,487 @@ a {
   to { transform: translateX(-50%); }
 }
 
-/* ---------- Nuevo Collage de Imágenes Independiente ---------- */
-.work-collage {
-  margin-top: 24px;
-  width: 100%;
+/* ==========================================================================
+   4. PORTFOLIO FILTERS & SINGLE-CARD CAROUSEL
+   ========================================================================== */
+.portfolio-section {
+  padding-top: 48px;
+  position: relative;
+  z-index: 2;
+}
+
+.portfolio-header {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
+  margin-bottom: 18px;
 }
 
-.collage-item {
-  width: 100%;
-  height: auto; /* El contenedor se amolda a la altura biológica de la imagen */
-  background: var(--surface-2);
-  border: 1px dashed var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-
-.collage-item img {
-  width: 100%;
-  height: auto; /* Cero deformaciones o recortes forzados */
-  display: block;
-}
-
-/* ---------- Encabezados de Sección ---------- */
-.section-head {
-  padding-top: 80px;
-  margin-bottom: 40px;
-}
-
+.portfolio-header .num,
 .section-head .num {
   font-family: 'JetBrains Mono', monospace;
   color: var(--ember);
   font-size: 0.8rem;
 }
 
+.portfolio-header h2,
 .section-head h2 {
-  font-size: clamp(1.7rem, 5vw, 2.6rem);
-  margin-top: 8px;
+  font-size: clamp(1.7rem, 5vw, 2.5rem);
+  margin-top: 6px;
   letter-spacing: -0.01em;
 }
 
-/* ---------- Línea de Tiempo (Timeline) ---------- */
+/* Filter Pills */
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  padding: 8px 14px;
+  border-radius: 100px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.pill:hover {
+  border-color: rgba(243, 241, 236, 0.35);
+  color: var(--paper);
+}
+
+.pill.active {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--paper);
+  font-weight: 500;
+}
+
+.pill-count {
+  font-size: 0.68rem;
+  padding: 1px 6px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.pill.active .pill-count {
+  background: rgba(11, 11, 14, 0.14);
+}
+
+/* Carousel Status */
+.carousel-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.carousel-status {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* Carousel Stage & Side Navigation Arrows */
+.carousel-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nav-arrow {
+  position: absolute;
+  top: 42%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(23, 23, 29, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(243, 241, 236, 0.2);
+  color: var(--paper);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-arrow.prev {
+  left: 12px;
+}
+
+.nav-arrow.next {
+  right: 12px;
+}
+
+.nav-arrow:hover:not(:disabled) {
+  border-color: var(--volt);
+  background: var(--surface-2);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.nav-arrow:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.nav-arrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Carousel Track & Single Card */
+.carousel-viewport {
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  border-radius: var(--radius);
+}
+
+.carousel-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-track {
+  display: flex;
+  width: 100%;
+}
+
+.slide-card {
+  flex: 0 0 100%;
+  width: 100%;
+  align-self: flex-start;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: border-color 0.25s ease;
+}
+
+.slide-card:hover {
+  border-color: rgba(77, 227, 255, 0.45);
+}
+
+.slide-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 480px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.slide-media .main-media {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.video-badge,
+.carousel-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  background: rgba(11, 11, 14, 0.85);
+  backdrop-filter: blur(8px);
+  color: var(--volt);
+  border: 1px solid rgba(77, 227, 255, 0.35);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  padding: 4px 10px;
+  border-radius: 100px;
+}
+
+/* ---------- Sub-Thumbnails Strip BELOW Image ---------- */
+.sub-thumbs-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--surface-2);
+  border-top: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(243, 241, 236, 0.2) transparent;
+  cursor: default;
+}
+
+.sub-thumbs-strip::-webkit-scrollbar {
+  height: 4px;
+}
+
+.sub-thumbs-strip::-webkit-scrollbar-thumb {
+  background: rgba(243, 241, 236, 0.2);
+  border-radius: 6px;
+}
+
+.sub-thumb {
+  all: unset;
+  flex: 0 0 auto;
+  width: 54px;
+  height: 54px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--ink);
+  border: 2px solid transparent;
+  opacity: 0.55;
+  transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.sub-thumb:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.sub-thumb.active {
+  opacity: 1;
+  border-color: var(--volt);
+  box-shadow: 0 0 12px rgba(77, 227, 255, 0.35);
+}
+
+.sub-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.slide-meta {
+  margin-top: auto;
+  padding: 14px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-top: 1px solid var(--line);
+}
+
+.slide-cat {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--volt);
+}
+
+.slide-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--paper);
+}
+
+.empty-state {
+  padding: 48px 20px;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  width: 100%;
+}
+
+/* ==========================================================================
+   5. LIGHTBOX MODAL WITH ZOOM
+   ========================================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(11, 11, 14, 0.94);
+  backdrop-filter: blur(8px);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px 22px;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox-topbar {
+  width: 100%;
+  max-width: 1120px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 103;
+}
+
+.zoom-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 5px 8px;
+  border-radius: 100px;
+}
+
+.zoom-btn,
+.zoom-label {
+  all: unset;
+  cursor: pointer;
+  color: var(--paper);
+  font-size: 0.85rem;
+  padding: 4px 10px;
+  border-radius: 100px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.zoom-btn:hover:not(:disabled),
+.zoom-label:hover {
+  background: var(--surface-2);
+  color: var(--volt);
+}
+
+.zoom-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.zoom-label {
+  font-size: 0.75rem;
+  color: var(--volt);
+  min-width: 44px;
+  text-align: center;
+}
+
+.lightbox-close {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--paper);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  border-color: var(--ember);
+  color: var(--ember);
+}
+
+.lightbox-body {
+  flex: 1 1 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  padding: 12px 0;
+}
+
+.lightbox-canvas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  transition: transform 0.14s ease-out;
+  cursor: zoom-in;
+  touch-action: none;
+}
+
+.lightbox-canvas.is-zoomed {
+  transition: none;
+  cursor: grab;
+}
+
+.lightbox-canvas.is-zoomed:active {
+  cursor: grabbing;
+}
+
+.lightbox-canvas img,
+.lightbox-canvas video {
+  max-width: min(88vw, 1040px);
+  max-height: 74vh;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  user-select: none;
+}
+
+.lightbox-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 102;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--paper);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.lightbox-arrow.prev {
+  left: 20px;
+}
+
+.lightbox-arrow.next {
+  right: 20px;
+}
+
+.lightbox-arrow:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.lightbox-arrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+.lightbox-caption {
+  font-size: 0.92rem;
+  color: var(--paper);
+  text-align: center;
+  z-index: 103;
+}
+
+.lightbox-caption .mono {
+  color: var(--volt);
+  font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   6. TIMELINE, ABOUT & CONTACT
+   ========================================================================== */
+.section-head {
+  padding-top: 80px;
+  margin-bottom: 40px;
+}
+
 .timeline {
   position: relative;
-  padding-bottom: 60px;
+  padding-bottom: 40px;
 }
 
 .timeline-line {
@@ -229,7 +658,7 @@ a {
 .entry {
   position: relative;
   padding-left: 44px;
-  margin-bottom: 56px;
+  margin-bottom: 48px;
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.7s ease, transform 0.7s ease;
@@ -282,7 +711,7 @@ a {
 }
 
 .entry-card h3 {
-  font-size: 1.3rem;
+  font-size: 1.28rem;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
@@ -326,7 +755,6 @@ a {
   border-color: rgba(255, 95, 76, 0.35);
 }
 
-/* ---------- Responsabilidades (Desplegable) ---------- */
 .tasks-toggle {
   all: unset;
   display: flex;
@@ -335,7 +763,7 @@ a {
   gap: 12px;
   width: 100%;
   cursor: pointer;
-  padding: 12px 4px;
+  padding: 12px 4px 4px;
   border-top: 1px solid var(--line);
   font-size: 0.92rem;
   font-weight: 500;
@@ -373,7 +801,7 @@ a {
 
 .entry-list {
   margin: 0;
-  padding: 4px 4px 14px;
+  padding: 10px 4px 8px;
   list-style: none;
   display: grid;
   gap: 9px;
@@ -398,18 +826,18 @@ a {
   background: linear-gradient(160deg, var(--surface), var(--surface-2));
 }
 
-/* ---------- Sobre mí ---------- */
+/* About */
 .about-content {
   display: flex;
-  gap: 36px;
+  gap: 32px;
   align-items: flex-start;
   flex-wrap: wrap;
   padding-bottom: 20px;
 }
 
 .photo-placeholder {
-  width: 150px;
-  height: 150px;
+  width: 140px;
+  height: 140px;
   flex: 0 0 auto;
   border-radius: 50%;
   border: 1px dashed var(--line);
@@ -423,8 +851,8 @@ a {
 }
 
 .photo-placeholder svg {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   opacity: 0.6;
 }
 
@@ -437,29 +865,25 @@ a {
 
 .about-bio {
   flex: 1 1 280px;
-  font-size: 1.05rem;
+  margin: 0;
+  font-size: 1.02rem;
   line-height: 1.75;
   color: #d8d7d2;
-  max-width: 54ch;
+  max-width: 58ch;
 }
 
-.about-bio em {
-  color: var(--muted);
-  font-style: normal;
-}
-
-/* ---------- Contacto & Footer ---------- */
+/* Contact & Footer */
 .contact-sub {
   color: var(--muted);
   font-size: 1rem;
-  margin: 0 0 28px 0;
+  margin: 0 0 24px 0;
 }
 
 .contact-row {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .contact-btn {
@@ -489,27 +913,27 @@ a {
 }
 
 .copy-note {
-  font-size: 0.72rem;
-  color: var(--muted);
-  margin-top: 2px;
-  height: 14px;
+  font-size: 0.78rem;
+  color: var(--volt);
+  margin-top: 4px;
+  min-height: 18px;
 }
 
-footer {
-  padding: 56px 0 110px;
-  font-size: 0.75rem;
+.site-footer {
+  padding: 40px 24px 56px;
+  font-size: 0.78rem;
   color: var(--muted);
   border-top: 1px solid var(--line);
-  margin-top: 20px;
+  margin-top: 48px;
 }
 
-
 /* ==========================================================================
-   4. MEDIA QUERIES (ESTRICTAMENTE AL FINAL)
+   7. RESPONSIVE MEDIA QUERIES
    ========================================================================== */
-
-/* Dispositivos Móviles Pequeños (< 480px) */
 @media (max-width: 480px) {
+  .wrap {
+    padding: 0 18px;
+  }
   .contact-row {
     flex-direction: column;
     align-items: stretch;
@@ -517,34 +941,58 @@ footer {
   .contact-btn {
     white-space: normal;
     overflow-wrap: anywhere;
-    text-align: center;
     justify-content: center;
   }
-  .wrap {
-    padding: 0 18px;
+  .filter-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .filter-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .pill {
+    flex: 0 0 auto;
+  }
+  .slide-media {
+    aspect-ratio: 4 / 3;
+  }
+  .nav-arrow {
+    width: 36px;
+    height: 36px;
+    top: 38%;
+  }
+  .sub-thumbs-strip {
+    justify-content: flex-start;
+    padding: 10px 12px;
+    gap: 6px;
+  }
+  .sub-thumb {
+    width: 44px;
+    height: 44px;
+  }
+  .lightbox-arrow {
+    width: 36px;
+    height: 36px;
+  }
+  .lightbox-arrow.prev {
+    left: 10px;
+  }
+  .lightbox-arrow.next {
+    right: 10px;
   }
 }
 
-/* Tablets y Desktop (>= 600px) */
-@media (min-width: 600px) {
-  .hero {
-    min-height: 75svh; /* Deja respirar al viewport de presentación */
+@media (min-width: 1040px) {
+  .nav-arrow.prev {
+    left: -22px;
   }
-
-  .work-collage {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr); /* Cuadrícula limpia de dos columnas */
-    gap: 20px;
-    margin-top: 40px;
-  }
-
-  /* Distribución fluida para romper la monotonía del Grid */
-  .collage-item:nth-child(1) {
-    grid-column: span 2; /* Primera imagen estirada a todo lo ancho en escritorio */
+  .nav-arrow.next {
+    right: -22px;
   }
 }
 
-/* Accesibilidad global */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -552,7 +1000,9 @@ footer {
   .marquee-track {
     animation: none;
   }
-  .entry {
+  .entry,
+  .slide-card,
+  .lightbox-canvas {
     transition: none;
   }
 }
