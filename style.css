@@ -25,6 +25,7 @@ img, svg, video {
 
 html {
   scroll-behavior: smooth;
+   overflow-x: clip;
 }
 
 body {
@@ -33,7 +34,7 @@ body {
   color: var(--paper);
   font-family: 'Inter', sans-serif;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* ==========================================================================
@@ -69,6 +70,8 @@ a {
 }
 
 .wrap {
+  width: 100%;
+  min-width: 0;
   max-width: 960px;
   margin: 0 auto;
   padding: 0 24px;
@@ -130,6 +133,8 @@ a {
 }
 
 .marquee {
+   width: 100%;
+  max-width: 100%;
   margin-top: 48px;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
