@@ -183,7 +183,7 @@
     </div>
     <p class="contact-sub">Available for new projects and collaborations.</p>
     <div class="contact-row">
-      <a class="contact-btn" href="mailto:martinezfernanda.dg@gmail.com">
+      <a class="contact-btn" id="copyEmail" href="mailto:martinez.fernanda.dg@gmail.com">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 6l-10 7L2 6"/><path d="M2 6h20v12H2z"/></svg>
   martinezfernanda.dg@gmail.com
       </a>
@@ -859,17 +859,26 @@
     });
 
     const copyBtn = document.getElementById('copyEmail');
-    const copyNote = document.getElementById('copyNote');
-    copyBtn.addEventListener('click', async () => {
-      const email = 'martinez.fernanda.dg@gmail.com';
-      try {
-        await navigator.clipboard.writeText(email);
-        copyNote.textContent = 'Email copied ✓';
-      } catch (e) {
-        copyNote.textContent = email;
-      }
-      setTimeout(() => { copyNote.textContent = ''; }, 2500);
-    });
+const copyNote = document.getElementById('copyNote');
+
+copyBtn.addEventListener('click', async (e) => {
+  const email = 'martinez.fernanda.dg@gmail.com';
+  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+  if (!isMobile) {
+    e.preventDefault(); // En laptop evita abrir Outlook/Mail por accidente
+  }
+
+  try {
+    await navigator.clipboard.writeText(email);
+    copyNote.textContent = isMobile
+      ? 'Opening mail app & email copied ✓'
+      : 'Email copied to clipboard ✓';
+  } catch (err) {
+    copyNote.textContent = email;
+  }
+  setTimeout(() => { copyNote.textContent = ''; }, 2500);
+});
   </script>
 
 </body>
